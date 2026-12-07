@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<!-- Déclaration du type de document HTML5 -->
+<html lang="fr">
+<!-- Balise racine avec langue française -->
+
+<head>
+    <!-- En-tête du document contenant les métadonnées -->
+    <meta charset="UTF-8">
+    <!-- Encodage des caractères en UTF-8 pour supporter les accents -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Adaptation responsive pour les mobiles -->
+    <title>CV - RAKOTOSON Rico</title>
+    <!-- Titre de la page (corrigé : suppression du tiret incorrect) -->
+    <link rel="icon" href="BackgroundEraser_20260218_054435863.png">
+    <!-- Favicon du site -->
+    
+    <!-- Lien vers Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AJOUT : bibliothèque d'icônes pour HTML, CSS, GitHub, Java, Python, etc. -->
+    
+    <style>
+        /* ========== RESET GLOBAL ========== */
+        * {
+            /* Sélecteur universel pour tous les éléments */
+            margin: 0;
+            /* Supprime toutes les marges par défaut */
+            padding: 0;
+            /* Supprime tous les paddings par défaut */
+            box-sizing: border-box;
+            /* Inclut bordures et padding dans la largeur totale */
+        }
+
+        /* ========== CORPS DE LA PAGE ========== */
+        body {
+            /* Style du corps de la page */
+            background-color: gainsboro;
+            /* Couleur de fond gris clair */
+            font-family: 'Times New Roman', Times, sans-serif;
+            /* Police de caractères avec fallback */
+            display: flex;
+            /* Active le mode flexbox */
+            justify-content: center;
+            /* Centre horizontalement le contenu */
+            align-items: center;
+            /* Centre verticalement le contenu */
+            min-height: 100vh;
+            /* Hauteur minimale de 100% de la fenêtre */
+            padding: 30px 15px;
+            /* Espacement interne : 30px haut/bas, 15px gauche/droite */
+        }
+
+        /* ========== CONTENEUR PRINCIPAL DU CV ========== */
+        .cv-container {
+            /* Conteneur principal du CV */
+            max-width: 900px;
+            /* Largeur maximale de 900px */
+            width: 100%;
+            /* Largeur relative à 100% du parent */
+            background-color: whitesmoke;
+            /* Fond blanc cassé */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            /* Ombre portée pour effet de profondeur */
+            border-radius: 10px;
+            /* Coins arrondis de 10px */
+            overflow: hidden;
+            /* Cache tout contenu débordant */
+            padding: 40px 40px 30px 40px;
+            /* Espacement interne : 40px haut, 40px droite, 30px bas, 40px gauche */
+        }
+
+        /* ========== EN-TÊTE DU CV ========== */
+        .cv-header {
+            /* Section d'en-tête du CV */
+            margin-bottom: 20px;
+            /* Marge inférieure de 20px */
+            border-bottom: 3px solid #2c3e50;
+            /* CORRIGÉ : suppression de "rgb" erroné, bordure inférieure bleu foncé */
+            padding-bottom: 20px;
+            /* Espacement interne inférieur de 20px */
+        }
+
+        .cv-header h1 {
+            /* Titre principal du CV */
+            color: #2c3e50;
+            /* Couleur bleu foncé */
+            font-size: 28px;
+            /* CORRIGÉ : remplacement de "font-variation-settings" par "font-size" */
+            letter-spacing: 2px;
+            /* Espacement entre les lettres de 2px */
+            text-align: center;
+            /* Centrage du texte */
+        }
+
+        /* ========== SECTION IDENTITÉ ========== */
+        .identity-section {
+            /* Section contenant photo et état civil */
+            display: flex;
+            /* Active flexbox */
+            flex-direction: row-reverse;
+            /* Inverse l'ordre : photo à droite, texte à gauche */
+            margin-bottom: 25px;
+            /* Marge inférieure de 25px */
+            gap: 30px;
+            /* Espace de 30px entre photo et texte */
+            align-items: flex-start;
+            /* Aligne les éléments en haut */
+        }
+
+        /* ========== SECTION PHOTO ========== */
+        .photo-section {
+            /* Conteneur de la photo */
+            width: 150px;
+            /* Largeur fixe de 150px */
+            height: 180px;
+            /* Hauteur fixe de 180px */
+            overflow: hidden;
+            /* Cache le débordement de l'image */
+            border-radius: 8px;
+            /* Coins arrondis de 8px */
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            /* Ombre portée légère */
+            border: 3px solid #2c3e50;
+            /* Bordure bleu foncé de 3px */
+            flex-shrink: 0;
+            /* Empêche la réduction de la taille */
+        }
+
+        .photo-section img {
+            /* Image de la photo */
+            width: 100%;
+            /* Largeur à 100% du conteneur */
+            height: 100%;
+            /* Hauteur à 100% du conteneur */
+            object-fit: cover;
+            /* Recadre l'image sans déformation */
+        }
+
+        /* ========== ÉTAT CIVIL ========== */
+        .civil-status {
+            /* Conteneur des informations civiles */
+            flex: 1;
+            /* Prend tout l'espace disponible */
+        }
+
+        /* ========== SECTIONS GÉNÉRALES ========== */
+        .section {
+            /* Classe générale pour toutes les sections */
+            margin-bottom: 25px;
+            /* Marge inférieure de 25px entre sections */
+        }
+
+        .section h2 {
+            /* Titres de section */
+            background-color: #34495e;
+            /* Fond bleu gris foncé */
+            color: white;
+            /* Texte blanc */
+            padding: 8px 15px;
+            /* Espacement interne : 8px haut/bas, 15px gauche/droite */
+            text-transform: uppercase;
+            /* Texte en majuscules */
+            letter-spacing: 1px;
+            /* Espacement entre lettres de 1px */
+            font-size: 18px;
+            /* Taille de police de 18px */
+            border-radius: 5px;
+            /* Coins arrondis de 5px */
+            margin-bottom: 15px;
+            /* Marge inférieure de 15px */
+        }
+
+        /* ========== LIENS ========== */
+        a {
+            /* Style des liens */
+            text-decoration: none;
+            /* Supprime le soulignement par défaut */
+            color: #2980b9;
+            /* Couleur bleu */
+            font-weight: 500;
+            /* Graisse moyenne */
+            transition: color 0.2s;
+            /* Transition douce de couleur */
+        }
+
+        a:hover {
+            /* Style au survol des liens */
+            text-decoration: underline;
+            /* Ajoute un soulignement */
+            color: #1f6fb5;
+            /* Couleur bleu plus foncé */
+        }
+
+        /* ========== TABLEAUX ========== */
+        table {
+            /* Style général des tableaux */
+            width: 100%;
+            /* Largeur à 100% du parent */
+            border-collapse: collapse;
+            /* Fusionne les bordures adjacentes */
+            border: 1px solid #34495e;
+            /* Bordure extérieure bleu foncé */
+            font-size: 15px;
+            /* Taille de police de 15px */
+            border-radius: 14px;
+            /* Coins arrondis de 14px */
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            /* Ombre légère */
+        }
+
+        th {
+            /* En-têtes de tableau */
+            background-color: #34495e;
+            /* Fond bleu gris foncé */
+            color: beige;
+            /* Texte beige */
+            font-weight: 600;
+            /* Graisse semi-grasse */
+            text-transform: uppercase;
+            /* Texte en majuscules */
+            padding: 10px;
+            /* Espacement interne de 10px */
+            border: 1px solid #34495e;
+            /* Bordure bleu foncé */
+        }
+
+        td {
+            /* Cellules de tableau */
+            padding: 8px 10px;
+            /* Espacement interne : 8px haut/bas, 10px gauche/droite */
+            border: 1px solid #95a5a6;
+            /* Bordure grise */
+        }
+
+        tbody tr:nth-child(even) {
+            /* Lignes paires du corps du tableau */
+            background-color: #f9fcff;
+            /* Fond bleu très clair pour alternance */
+        }
+
+        /* ========== LISTES ========== */
+        ul {
+            /* Listes non ordonnées */
+            list-style-type: none;
+            /* Supprime les puces par défaut */
+        }
+
+        ul li {
+            /* Éléments de liste */
+            padding: 5px 0 5px 25px;
+            /* Espacement interne : 5px haut/bas, 25px gauche pour icône */
+            background-repeat: no-repeat;
+            /* Pas de répétition d'arrière-plan */
+            background-position: left center;
+            /* Position de l'icône à gauche, centré verticalement */
+            background-size: 18px;
+            /* Taille de l'icône de 18px */
+        }
+
+        ul li:last-child {
+            /* Dernier élément de la liste */
+            border-bottom: none;
+            /* Supprime la bordure inférieure */
+        }
+
+        table:hover {
+            /* Style au survol du tableau */
+            background-color: #eef2f6;
+            /* Fond bleu très clair */
+            transition: 0.15s;
+            /* Transition rapide */
+        }
+
+        /* ========== GRILLE D'INFORMATIONS ========== */
+        .info-grid {
+            /* Grille pour l'état civil */
+            display: grid;
+            /* Active CSS Grid */
+            gap: 10px 20px;
+            /* Espacement : 10px entre lignes, 20px entre colonnes */
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            /* CORRIGÉ : "animax" remplacé par "minmax" */
+            /* Colonnes automatiques de minimum 260px */
+        }
+
+        .info-item {
+            /* Élément d'information individuel */
+            border-bottom: 1px dashed #bdc3c7;
+            /* Bordure inférieure pointillée grise */
+            padding-bottom: 5px;
+            /* Espacement interne inférieur de 5px */
+        }
+
+        .info-item strong {
+            /* Libellé de l'information */
+            color: #2c3e50;
+            /* Couleur bleu foncé */
+            min-width: 140px;
+            /* Largeur minimale de 140px pour alignement */
+            display: inline-block;
+            /* Affichage en bloc en ligne pour largeur */
+        }
+
+        /* ========== BOUTON DE TÉLÉCHARGEMENT ========== */
+        .download-btn {
+            /* Bouton de téléchargement PDF */
+            background: linear-gradient(145deg, #2c3e50, #1e2f40);
+            /* Dégradé bleu foncé */
+            color: whitesmoke;
+            /* Texte blanc cassé */
+            padding: 13px 35px;
+            /* Espacement interne : 13px haut/bas, 35px gauche/droite */
+            border-radius: 60px;
+            /* Coins très arrondis (forme pilule) */
+            font-size: 16px;
+            /* Taille de police de 16px */
+            font-weight: 600;
+            /* Graisse semi-grasse */
+            cursor: pointer;
+            /* Curseur main au survol */
+            display: block;
+            /* Affichage en bloc */
+            margin: 20px auto 0;
+            /* AJOUT : marge supérieure de 20px et centrage horizontal */
+            border: 2px solid #2c3e50;
+            /* Bordure bleu foncé de 2px */
+            transition: all 0.3s;
+            /* Transition douce sur toutes les propriétés */
+            box-shadow: 0 10px 18px -8px #1e293b;
+            /* Ombre portée */
+            letter-spacing: 0.5px;
+            /* Espacement entre lettres */
+        }
+
+        .download-btn:hover {
+            /* Style au survol du bouton */
+            background: white;
+            /* Fond blanc */
+            color: #2c3e50;
+            /* Texte bleu foncé */
+            transform: translateY(-2px);
+            /* AJOUT : léger soulèvement pour effet interactif */
+        }
+
+        /* ========== IMPRESSION ========== */
+        @media print {
+            /* Règles pour l'impression */
+            .download-btn {
+                /* Bouton de téléchargement */
+                display: none;
+                /* Masqué à l'impression */
+            }
+        }
+
+        /* ========== TABLEAU DES LANGUES ========== */
+        .lang-table td:first-child {
+            /* Première cellule de chaque ligne du tableau des langues */
+            font-weight: bold;
+            /* Texte en gras */
+            background-color: whitesmoke;
+            /* Fond blanc cassé */
+        }
+
+        /* ========== DÉCLARATION ========== */
+        .declaration {
+            /* Bloc de déclaration sur l'honneur */
+            font-style: italic;
+            /* Texte en italique */
+            background-color: #f8f9f9;
+            /* Fond gris très clair */
+            padding: 15px;
+            /* Espacement interne de 15px */
+            border-left: 5px solid #2c3e50;
+            /* Bordure gauche bleu foncé de 5px */
+            border-radius: 0 5px 5px 0;
+            /* Coins arrondis à droite */
+            margin: 20px 0 10px 0;
+            /* CORRIGÉ : ajout de "px" manquant à 10px */
+        }
+
+        /* ========== SIGNATURE ========== */
+        .signature {
+            /* Bloc de signature */
+            text-align: center;
+            /* Texte centré */
+            margin-top: 40px;
+            /* Marge supérieure de 40px */
+            margin-left: 680px;
+            /* CORRIGÉ : marge gauche pour décaler à droite (peut être remplacé par text-align: right) */
+            font-size: 16px;
+            /* Taille de police de 16px */
+        }
+
+        .signature p {
+            /* Paragraphes dans la signature */
+            margin: 5px 0;
+            /* Marge : 5px haut/bas, 0 gauche/droite */
+        }
+
+        .signature-img {
+            /* Image de signature */
+            max-width: 150px;
+            /* Largeur maximale de 150px */
+            height: auto;
+            /* Hauteur automatique proportionnelle */
+            margin: 10px 0;
+            /* Marge : 10px haut/bas */
+            display: block;
+            /* Affichage en bloc */
+            margin-left: auto;
+            /* Marge gauche automatique pour centrage */
+            margin-right: auto;
+            /* AJOUT : marge droite automatique pour centrage complet */
+            border: 1px dashed #ccc;
+            /* Bordure pointillée grise */
+            padding: 5px;
+            /* Espacement interne de 5px */
+        }
+
+        /* ========== CENTRES D'INTÉRÊT ========== */
+        .interests-list {
+            /* Liste des centres d'intérêt */
+            display: flex;
+            /* Active flexbox */
+            flex-wrap: wrap;
+            /* Permet le retour à la ligne */
+            gap: 15px;
+            /* Espace de 15px entre éléments */
+            justify-content: center;
+            /* Centrage horizontal */
+            margin-top: 10px;
+            /* Marge supérieure de 10px */
+        }
+
+        .interests-list li {
+            /* Éléments de la liste des intérêts */
+            background: #ecf3fa;
+            /* Fond bleu très clair */
+            border-radius: 50px;
+            /* Coins très arrondis (forme pilule) */
+            padding: 10px 22px;
+            /* Espacement interne : 10px haut/bas, 22px gauche/droite */
+            border: 1px solid #d0e0f0;
+            /* Bordure bleu clair */
+            font-weight: 500;
+            /* Graisse moyenne */
+            display: inline-flex;
+            /* Flexbox en ligne */
+            align-items: center;
+            /* Centrage vertical */
+            gap: 8px;
+            /* Espace de 8px entre icône et texte */
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
+            /* Ombre légère */
+            transition: 0.15s;
+            /* Transition rapide */
+        }
+
+        .interests-list li i {
+            /* Icônes dans les intérêts */
+            color: #2c3e50;
+            /* Couleur bleu foncé */
+            font-size: 18px;
+            /* Taille de 18px */
+        }
+
+        .interests-list li:hover {
+            /* Style au survol des intérêts */
+            background: #2c3e50;
+            /* Fond bleu foncé */
+            color: white;
+            /* Texte blanc */
+            border-color: #2c3e50;
+            /* Bordure bleu foncé */
+            transform: translateY(-3px);
+            /* AJOUT : léger soulèvement */
+        }
+
+        .interests-list li:hover i {
+            /* Icônes au survol */
+            color: white;
+            /* Icônes blanches */
+        }
+
+        /* ========== COMPÉTENCES TECHNIQUES ========== */
+        .skills-techniques {
+            /* Conteneur des compétences techniques */
+            display: flex;
+            /* Active flexbox */
+            flex-direction: column;
+            /* Disposition en colonne */
+            gap: 18px;
+            /* Espace de 18px entre compétences */
+            padding: 10px 5px;
+            /* Espacement interne : 10px haut/bas, 5px gauche/droite */
+        }
+
+        .skill-item {
+            /* Élément de compétence individuel */
+            display: flex;
+            /* Active flexbox */
+            align-items: center;
+            /* Centrage vertical */
+            gap: 15px;
+            /* Espace de 15px entre label et barre */
+            background: #f1f6fb;
+            /* Fond bleu très clair */
+            padding: 8px 18px;
+            /* Espacement interne : 8px haut/bas, 18px gauche/droite */
+            border-radius: 60px;
+            /* Coins très arrondis */
+            box-shadow: inset 0 1px 4px #cbd5e1;
+            /* Ombre interne légère */
+        }
+
+        .skill-item span {
+            /* Label de la compétence */
+            min-width: 120px;
+            /* CORRIGÉ : largeur minimale augmentée à 120px pour les noms longs */
+            font-weight: 700;
+            /* Texte en gras */
+            color: #1f3a57;
+            /* Couleur bleu foncé */
+            font-size: 16px;
+            /* Taille de police de 16px */
+            display: flex;
+            /* Flexbox */
+            align-items: center;
+            /* Centrage vertical */
+            gap: 8px;
+            /* Espace de 8px entre icône et texte */
+        }
+
+        .skill-item span i {
+            /* Icônes des compétences */
+            color: #2c3e50;
+            /* Couleur bleu foncé */
+            font-size: 20px;
+            /* Taille de 20px */
+        }
+
+        .progress-bar {
+            /* Barre de progression */
+            flex: 1;
+            /* Prend tout l'espace disponible */
+            height: 16px;
+            /* Hauteur de 16px */
+            background: #d9e2ec;
+            /* Fond gris bleuté */
+            border-radius: 40px;
+            /* Coins très arrondis */
+            overflow: hidden;
+            /* Cache le débordement */
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.1);
+            /* Ombre interne */
+        }
+
+        .progress {
+            /* Remplissage de la barre de progression */
+            height: 100%;
+            /* Hauteur à 100% du parent */
+            background: linear-gradient(90deg, #2c3e50, #4a6a8a);
+            /* Dégradé horizontal bleu */
+            border-radius: 40px;
+            /* Coins très arrondis */
+            position: relative;
+            /* Position relative pour effets */
+            box-shadow: 0 0 6px #2c3e5080;
+            /* Ombre portée légère */
+        }
+
+        /* ========== CERCLES DE LANGUES ========== */
+        .lang-circles {
+            /* Conteneur des cercles de langues */
+            display: flex;
+            /* Active flexbox */
+            justify-content: space-evenly;
+            /* Répartition uniforme de l'espace */
+            flex-wrap: wrap;
+            /* Permet le retour à la ligne */
+            gap: 25px;
+            /* Espace de 25px entre cercles */
+            margin: 20px 0 10px;
+            /* Marge : 20px haut, 10px bas */
+        }
+
+        .lang-item {
+            /* Élément de langue individuel */
+            text-align: center;
+            /* Texte centré */
+            background: #f8fafc;
+            /* Fond gris très clair */
+            padding: 20px 15px 15px;
+            /* Espacement interne : 20px haut, 15px côtés, 15px bas */
+            border-radius: 40px;
+            /* Coins très arrondis */
+            box-shadow: 0 8px 18px -8px rgba(44, 62, 80, 0.2);
+            /* Ombre portée */
+            min-width: 130px;
+            /* Largeur minimale de 130px */
+            transition: transform 0.2s;
+            /* Transition sur la transformation */
+        }
+
+        .lang-item:hover {
+            /* Style au survol */
+            transform: translateY(-5px);
+            /* Soulèvement de 5px */
+            background: white;
+            /* Fond blanc */
+        }
+
+        .skill-circle {
+            /* Cercle de compétence linguistique */
+            width: 110px;
+            /* Largeur de 110px */
+            height: 110px;
+            /* Hauteur de 110px */
+            border-radius: 50%;
+            /* Forme circulaire */
+            display: flex;
+            /* Flexbox */
+            align-items: center;
+            /* Centrage vertical */
+            justify-content: center;
+            /* Centrage horizontal */
+            font-weight: 700;
+            /* Texte en gras */
+            font-size: 22px;
+            /* Taille de police de 22px */
+            color: #1e293b;
+            /* Couleur bleu très foncé */
+            margin: 0 auto 12px;
+            /* Marge : 0 haut, auto côtés, 12px bas */
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+            /* Ombre portée */
+            border: 4px solid white;
+            /* Bordure blanche de 4px */
+            background-color: #f0f4f9;
+            /* Fond bleu très clair (fallback) */
+        }
+
+        .lang-item span {
+            /* Label de la langue */
+            font-weight: 600;
+            /* Graisse semi-grasse */
+            color: #2c3e50;
+            /* Couleur bleu foncé */
+            font-size: 18px;
+            /* Taille de police de 18px */
+            background: #e9f0f9;
+            /* Fond bleu clair */
+            padding: 5px 15px;
+            /* Espacement interne : 5px haut/bas, 15px gauche/droite */
+            border-radius: 40px;
+            /* Coins très arrondis */
+            display: inline-block;
+            /* Affichage en bloc en ligne */
+        }
+
+        /* ========== RESPONSIVE MOBILE ========== */
+        @media (max-width: 700px) {
+            /* Règles pour écrans de 700px ou moins */
+            .cv-container {
+                /* Conteneur principal */
+                padding: 20px;
+                /* Réduction de l'espacement interne */
+            }
+
+            .info-grid {
+                /* Grille d'informations */
+                grid-template-columns: 1fr;
+                /* Une seule colonne sur mobile */
+            }
+
+            .identity-section {
+                /* Section identité */
+                flex-direction: column;
+                /* Disposition en colonne */
+                align-items: center;
+                /* Centrage horizontal */
+            }
+
+            .photo-section {
+                /* Section photo */
+                margin-bottom: 15px;
+                /* Marge inférieure de 15px */
+            }
+
+            .signature {
+                /* Signature */
+                margin-left: 0;
+                /* CORRIGÉ : suppression de la marge gauche sur mobile */
+                text-align: center;
+                /* Centrage du texte */
+            }
+
+            .skill-item span {
+                /* Label de compétence */
+                min-width: 90px;
+                /* Réduction de la largeur minimale */
+                font-size: 14px;
+                /* Réduction de la taille de police */
+            }
+        }
+    </style>
+    
+    <script>
+        // Fonction pour déclencher l'impression (téléchargement PDF)
+        function downloadPDF() {
+            window.print();
+            // Ouvre la boîte de dialogue d'impression du navigateur
+        }
+    </script>
+</head>
+
+<body>
+    <!-- Conteneur principal du CV -->
+    <div class="cv-container">
+        
+        <!-- ========== EN-TÊTE ========== -->
+        <div class="cv-header">
+            <h1>CURRICULUM VITAE</h1>
+            <!-- Titre principal du CV -->
+        </div>
+
+        <!-- ========== SECTION IDENTITÉ ========== -->
+        <div class="identity-section">
+            <!-- Conteneur de la photo -->
+            <div class="photo-section">
+                <img src="Sary tapaky Co.png" alt="Photo de RAKOTOSON Rico">
+                <!-- Image de profil avec texte alternatif amélioré -->
+            </div>
+            
+            <!-- Conteneur de l'état civil -->
+            <div class="civil-status">
+                <div class="section" style="margin-bottom: 0;">
+                    <!-- Section sans marge inférieure -->
+                    <h2>ÉTAT CIVIL</h2>
+                    <!-- Titre de la section état civil -->
+                    
+                    <div class="info-grid">
+                        <!-- Grille des informations personnelles -->
+                        <div class="info-item"><strong>Nom :</strong> RAKOTOSON</div>
+                        <!-- Nom de famille -->
+                        <div class="info-item"><strong>Prénom :</strong> Rico</div>
+                        <!-- Prénom -->
+                        <div class="info-item"><strong>Date et lieu de naissance :</strong> 19 Septembre 2006 à Farafangana</div>
+                        <!-- Date et lieu de naissance -->
+                        <div class="info-item"><strong>Nationalité :</strong> Malagasy</div>
+                        <!-- Nationalité -->
+                        <div class="info-item"><strong>Adresse :</strong> Tanambao Tsitiana</div>
+                        <!-- Adresse -->
+                        <div class="info-item"><strong>Contact :</strong> +261 38 24 973 64</div>
+                        <!-- Numéro de téléphone -->
+                        <div class="info-item"><strong>Email :</strong> <a href="mailto:rakotosonricost@gmail.com">rakotosonricost@gmail.com</a></div>
+                        <!-- Email avec lien mailto -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ÉTUDES ET DIPLÔMES ========== -->
+        <div class="section">
+            <h2>ÉTUDES ET DIPLÔMES OBTENUS</h2>
+            <!-- Titre de la section -->
+            <table style="text-align: center;">
+                <!-- Tableau des diplômes, texte centré -->
+                <thead>
+                    <tr>
+                        <th>ANNÉES</th>
+                        <!-- En-tête : années -->
+                        <th>DIPLÔME</th>
+                        <!-- En-tête : diplôme -->
+                        <th>ÉTABLISSEMENT</th>
+                        <!-- En-tête : établissement -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Actuellement</td>
+                        <!-- Année en cours -->
+                        <td>L2 en Informatique</td>
+                        <!-- MODIFIÉ : L1 remplacé par L2 -->
+                        <td>École de Management et d'Innovation Technologique (Fianarantsoa)</td>
+                        <!-- Établissement (correction orthographique) -->
+                    </tr>
+                    <tr>
+                        <td>2025</td>
+                        <!-- Année d'obtention -->
+                        <td>Baccalauréat série D</td>
+                        <!-- Diplôme -->
+                        <td>Lycée privé St Pierre Chanel Ihosy</td>
+                        <!-- Établissement -->
+                    </tr>
+                    <tr>
+                        <td>2022</td>
+                        <!-- Année d'obtention -->
+                        <td>Brevet d'Études du Premier Cycle</td>
+                        <!-- Diplôme (correction orthographique) -->
+                        <td>Collège privé Peter Pan Ihosy</td>
+                        <!-- Établissement -->
+                    </tr>
+                    <tr>
+                        <td>2018</td>
+                        <!-- Année d'obtention -->
+                        <td>Certificat d'Études Primaires Élémentaires (CEPE)</td>
+                        <!-- Diplôme -->
+                        <td>Collège privé Peter Pan Ihosy</td>
+                        <!-- Établissement -->
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========== COMPÉTENCES GÉNÉRALES ========== -->
+        <div class="section">
+            <h2>COMPÉTENCES</h2>
+            <!-- Titre de la section -->
+            <ul>
+                <li>Très bonnes compétences à s'adapter à chaque situation</li>
+                <!-- Compétence d'adaptation -->
+                <li>Maîtrise avancée de la langue française et anglaise</li>
+                <!-- Compétence linguistique -->
+                <li>Aptitude à communiquer clairement et efficacement</li>
+                <!-- Compétence de communication -->
+                <li>Facilité à collaborer au sein d'une équipe</li>
+                <!-- Compétence de collaboration -->
+            </ul>
+        </div>
+
+        <!-- ========== COMPÉTENCES TECHNIQUES ========== -->
+        <div class="section">
+            <h2>COMPÉTENCES TECHNIQUES</h2>
+            <!-- Titre de la section -->
+            <div class="skills-techniques">
+                <!-- Conteneur des compétences techniques -->
+                
+                <div class="skill-item">
+                    <!-- Compétence HTML -->
+                    <span><i class="fab fa-html5"></i> HTML</span>
+                    <!-- Label avec icône HTML5 -->
+                    <div class="progress-bar">
+                        <!-- Barre de progression -->
+                        <div class="progress" style="width: 90%;"></div>
+                        <!-- Remplissage à 90% -->
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <!-- Compétence CSS -->
+                    <span><i class="fab fa-css3-alt"></i> CSS</span>
+                    <!-- Label avec icône CSS3 -->
+                    <div class="progress-bar">
+                        <!-- Barre de progression -->
+                        <div class="progress" style="width: 80%;"></div>
+                        <!-- Remplissage à 80% -->
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <!-- Compétence GitHub -->
+                    <span><i class="fab fa-github"></i> GitHub</span>
+                    <!-- Label avec icône GitHub -->
+                    <div class="progress-bar">
+                        <!-- Barre de progression -->
+                        <div class="progress" style="width: 75%;"></div>
+                        <!-- Remplissage à 75% -->
+                    </div>
+                </div>
+                
+                <!-- AJOUT : Compétence Java -->
+                <div class="skill-item">
+                    <span><i class="fab fa-java"></i> Java</span>
+                    <!-- Label avec icône Java -->
+                    <div class="progress-bar">
+                        <!-- Barre de progression -->
+                        <div class="progress" style="width: 70%;"></div>
+                        <!-- Remplissage à 70% -->
+                    </div>
+                </div>
+                
+                <!-- AJOUT : Compétence Python -->
+                <div class="skill-item">
+                    <span><i class="fab fa-python"></i> Python</span>
+                    <!-- Label avec icône Python -->
+                    <div class="progress-bar">
+                        <!-- Barre de progression -->
+                        <div class="progress" style="width: 65%;"></div>
+                        <!-- Remplissage à 65% -->
+                    </div>
+                </div>
+                
+                <!-- AJOUT : Compétence Langage C -->
+                <div class="skill-item">
+                    <span><i class="fas fa-code"></i> Langage C</span>
+                    <!-- Label avec icône code générique -->
+                    <div class="progress-bar">
+                        <!-- Barre de progression -->
+                        <div class="progress" style="width: 60%;"></div>
+                        <!-- Remplissage à 60% -->
+                    </div>
+                </div>
+                
+                <!-- AJOUT : Compétence Kivy -->
+                <div class="skill-item">
+                    <span><i class="fas fa-mobile-alt"></i> Kivy</span>
+                    <!-- Label avec icône mobile (framework d'applications) -->
+                    <div class="progress-bar">
+                        <!-- Barre de progression -->
+                        <div class="progress" style="width: 55%;"></div>
+                        <!-- Remplissage à 55% -->
+                    </div>
+                </div>
+                
+                <!-- AJOUT : Compétence Tkinter -->
+                <div class="skill-item">
+                    <span><i class="fas fa-window-maximize"></i> Tkinter</span>
+                    <!-- Label avec icône fenêtre (interface graphique) -->
+                    <div class="progress-bar">
+                        <!-- Barre de progression -->
+                        <div class="progress" style="width: 60%;"></div>
+                        <!-- Remplissage à 60% -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== LANGUES ========== -->
+        <div class="section">
+            <h2>LANGUES</h2>
+            <!-- Titre de la section -->
+            <div class="lang-circles">
+                <!-- Conteneur des cercles de langues -->
+                
+                <div class="lang-item">
+                    <!-- Langue Malagasy -->
+                    <div class="skill-circle" style="background: conic-gradient(#2c3e50 0deg 360deg, #e8eaeb 360deg 360deg);">100%</div>
+                    <!-- Cercle plein à 100% -->
+                    <span>Malagasy</span>
+                    <!-- Nom de la langue -->
+                </div>
+                
+                <div class="lang-item">
+                    <!-- Langue Français -->
+                    <div class="skill-circle" style="background: conic-gradient(#2c3e50 0deg 306deg, #ecf0f1 306deg 360deg);">85%</div>
+                    <!-- Cercle rempli à 85% -->
+                    <span>Français</span>
+                    <!-- Nom de la langue -->
+                </div>
+                
+                <div class="lang-item">
+                    <!-- Langue Anglais -->
+                    <div class="skill-circle" style="background: conic-gradient(#2c3e50 0deg 216deg, #ecf0f1 216deg 360deg);">60%</div>
+                    <!-- Cercle rempli à 60% -->
+                    <span>Anglais</span>
+                    <!-- Nom de la langue -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CENTRES D'INTÉRÊT ========== -->
+        <div class="section">
+            <h2>CENTRES D'INTÉRÊT</h2>
+            <!-- Titre de la section -->
+            <ul class="interests-list">
+                <!-- Liste des centres d'intérêt -->
+                <li><i class="fas fa-code"></i> Programmation</li>
+                <!-- Intérêt : programmation -->
+                <li><i class="fas fa-robot"></i> Intelligence Artificielle</li>
+                <!-- AJOUT : Intérêt pour l'IA -->
+                <li><i class="fas fa-globe"></i> Technologie Web</li>
+                <!-- AJOUT : Intérêt pour le web -->
+                <li><i class="fas fa-music"></i> Musique</li>
+                <!-- Intérêt : musique -->
+                <li><i class="fas fa-book"></i> Lecture</li>
+                <!-- AJOUT : Intérêt pour la lecture -->
+            </ul>
+        </div>
+
+        <!-- ========== DÉCLARATION ========== -->
+        <div class="declaration">
+            <p>Je déclare sur l'honneur que les renseignements mentionnés ci-dessus sont exacts et authentiques.</p>
+            <!-- CORRIGÉ : faute de frappe "metionnés" corrigée en "mentionnés" -->
+        </div>
+
+        <!-- ========== SIGNATURE ========== -->
+        <div class="signature">
+            <p>L'intéressé</p>
+            <!-- Mention pour la signature -->
+            <img src="Scan signature  .png" alt="Signature manuscrite" class="signature-img" height="60" width="100">
+            <!-- Image de signature (attribut class corrigé : "signiature-img" → "signature-img") -->
+            <p><strong>RAKOTOSON Rico</strong></p>
+            <!-- Nom du signataire -->
+        </div>
+
+        <!-- ========== BOUTON DE TÉLÉCHARGEMENT ========== -->
+        <button class="download-btn" onclick="downloadPDF()">Télécharger en PDF</button>
+        <!-- Bouton pour télécharger le CV en PDF (correction orthographique : "Télecharger" → "Télécharger") -->
+    </div>
+</body>
+
+</html>
